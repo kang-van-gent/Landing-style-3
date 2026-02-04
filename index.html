@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitForge | Transform Your Body</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Boxicons (reliable alternative to Themify) -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style/style.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF4500',
+                        dark: '#0A0A0A',
+                        darker: '#050505',
+                    },
+                    fontFamily: {
+                        display: ['Bebas Neue', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-white font-body overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-dark/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-display tracking-wider">FIT<span class="text-primary">FORGE</span></a>
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm text-gray-400 hover:text-white transition-colors">About</a>
+                <a href="#services" class="text-sm text-gray-400 hover:text-white transition-colors">Services</a>
+                <a href="#pricing" class="text-sm text-gray-400 hover:text-white transition-colors">Pricing</a>
+                <a href="#faq" class="text-sm text-gray-400 hover:text-white transition-colors">FAQ</a>
+            </div>
+            <a href="#cta"
+                class="bg-primary hover:bg-primary/90 px-6 py-2.5 text-sm font-semibold transition-all hover:scale-105">
+                Join Now
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 bg-gradient-to-b from-primary/10 to-transparent"></div>
+        <div
+            class="hero-bg absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl">
+        </div>
+
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto pt-20">
+            <div
+                class="hero-badge inline-flex items-center gap-2 bg-white/5 border border-white/10 px-4 py-2 rounded-full mb-8">
+                <span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+                <span class="text-sm text-gray-400">Limited Time: 50% Off First Month</span>
+            </div>
+
+            <h1 class="hero-title font-display text-6xl md:text-8xl lg:text-9xl leading-none tracking-tight mb-6">
+                FORGE YOUR<br>
+                <span class="text-primary">STRONGEST</span> SELF
+            </h1>
+
+            <p class="hero-text text-lg md:text-xl text-gray-400 max-w-2xl mx-auto mb-10">
+                Transform your body with elite training programs, state-of-the-art equipment,
+                and a community that pushes you beyond limits.
+            </p>
+
+            <div class="hero-buttons flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#pricing"
+                    class="group bg-primary hover:bg-primary/90 px-8 py-4 text-lg font-semibold transition-all hover:scale-105 flex items-center gap-3">
+                    Start Your Journey
+                    <i class="bx bx-right-arrow-alt group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#about"
+                    class="group border border-white/20 hover:border-white/40 px-8 py-4 text-lg font-semibold transition-all flex items-center gap-3">
+                    <i class="bx bx-play text-primary"></i>
+                    Watch Video
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="hero-stats grid grid-cols-3 gap-8 mt-20 pt-10 border-t border-white/10 max-w-3xl mx-auto">
+                <div class="stat-item">
+                    <div class="text-4xl md:text-5xl font-display text-primary">10K+</div>
+                    <div class="text-sm text-gray-500 mt-1">Active Members</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-4xl md:text-5xl font-display text-primary">50+</div>
+                    <div class="text-sm text-gray-500 mt-1">Expert Trainers</div>
+                </div>
+                <div class="stat-item">
+                    <div class="text-4xl md:text-5xl font-display text-primary">95%</div>
+                    <div class="text-sm text-gray-500 mt-1">Success Rate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+            <span class="text-xs text-gray-500 uppercase tracking-widest">Scroll</span>
+            <i class="bx bx-chevron-down text-primary"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Image Side -->
+                <div class="about-image relative">
+                    <div
+                        class="aspect-[4/5] bg-gradient-to-br from-primary/20 to-transparent rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" alt="Gym Interior"
+                            class="w-full h-full object-cover mix-blend-luminosity hover:mix-blend-normal transition-all duration-500">
+                    </div>
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-8 -right-8 bg-darker border border-white/10 p-6 rounded-lg">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 bg-primary/20 rounded-full flex items-center justify-center">
+                                <i class="bx bx-trophy text-primary text-2xl"></i>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-display">15+ Years</div>
+                                <div class="text-sm text-gray-500">of Excellence</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="about-content">
+                    <div class="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-4">
+                        <span class="w-8 h-px bg-primary"></span>
+                        ABOUT US
+                    </div>
+
+                    <h2 class="font-display text-5xl md:text-6xl mb-6">
+                        WHERE STRENGTH<br>MEETS <span class="text-primary">PURPOSE</span>
+                    </h2>
+
+                    <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                        FitForge isn't just a gym—it's a movement. We combine cutting-edge fitness science
+                        with personalized coaching to help you achieve results you never thought possible.
+                        Our elite facility and passionate community create the perfect environment for transformation.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-6 mb-10">
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="bx bx-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Elite Equipment</h4>
+                                <p class="text-sm text-gray-500">Top-tier machines & free weights</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="bx bx-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Expert Guidance</h4>
+                                <p class="text-sm text-gray-500">Certified personal trainers</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="bx bx-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">24/7 Access</h4>
+                                <p class="text-sm text-gray-500">Train on your schedule</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                                <i class="bx bx-check text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Supportive Community</h4>
+                                <p class="text-sm text-gray-500">Motivation that never stops</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#services"
+                        class="inline-flex items-center gap-2 text-primary font-semibold hover:gap-4 transition-all">
+                        Explore Our Services <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 bg-darker relative">
+        <div
+            class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-4">
+                    <span class="w-8 h-px bg-primary"></span>
+                    OUR SERVICES
+                    <span class="w-8 h-px bg-primary"></span>
+                </div>
+                <h2 class="font-display text-5xl md:text-6xl">
+                    WHAT WE <span class="text-primary">OFFER</span>
+                </h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service Card 1 -->
+                <div
+                    class="service-card group bg-dark border border-white/5 hover:border-primary/50 p-8 rounded-lg transition-all duration-300 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <i class="bx bx-heart text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3">Personal Training</h3>
+                    <p class="text-gray-500 mb-6">One-on-one sessions with certified trainers who create customized
+                        workout plans for your specific goals.</p>
+                    <a href="#pricing"
+                        class="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
+                        Learn More <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 2 -->
+                <div
+                    class="service-card group bg-dark border border-white/5 hover:border-primary/50 p-8 rounded-lg transition-all duration-300 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <i class="bx bx-group text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3">Group Classes</h3>
+                    <p class="text-gray-500 mb-6">High-energy group sessions including HIIT, spinning, yoga, and
+                        CrossFit with motivating instructors.</p>
+                    <a href="#pricing"
+                        class="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
+                        Learn More <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 3 -->
+                <div
+                    class="service-card group bg-dark border border-white/5 hover:border-primary/50 p-8 rounded-lg transition-all duration-300 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <i class="bx bx-bar-chart-alt-2 text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3">Strength Training</h3>
+                    <p class="text-gray-500 mb-6">Build muscle and power with our extensive free weight area and
+                        advanced resistance machines.</p>
+                    <a href="#pricing"
+                        class="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
+                        Learn More <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 4 -->
+                <div
+                    class="service-card group bg-dark border border-white/5 hover:border-primary/50 p-8 rounded-lg transition-all duration-300 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <i class="bx bx-food-menu text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3">Nutrition Planning</h3>
+                    <p class="text-gray-500 mb-6">Personalized meal plans and nutrition coaching to fuel your workouts
+                        and accelerate results.</p>
+                    <a href="#pricing"
+                        class="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
+                        Learn More <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 5 -->
+                <div
+                    class="service-card group bg-dark border border-white/5 hover:border-primary/50 p-8 rounded-lg transition-all duration-300 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <i class="bx bx-mobile-alt text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3">Fitness App</h3>
+                    <p class="text-gray-500 mb-6">Track workouts, monitor progress, and access exclusive content through
+                        our mobile application.</p>
+                    <a href="#pricing"
+                        class="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
+                        Learn More <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+
+                <!-- Service Card 6 -->
+                <div
+                    class="service-card group bg-dark border border-white/5 hover:border-primary/50 p-8 rounded-lg transition-all duration-300 hover:-translate-y-2">
+                    <div
+                        class="w-16 h-16 bg-primary/10 group-hover:bg-primary/20 rounded-xl flex items-center justify-center mb-6 transition-colors">
+                        <i class="bx bx-spa text-primary text-3xl"></i>
+                    </div>
+                    <h3 class="font-display text-2xl mb-3">Recovery Zone</h3>
+                    <p class="text-gray-500 mb-6">Sauna, steam room, and massage therapy to help your body recover and
+                        perform at its best.</p>
+                    <a href="#pricing"
+                        class="inline-flex items-center gap-2 text-primary text-sm font-semibold group-hover:gap-3 transition-all">
+                        Learn More <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-32 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-4">
+                    <span class="w-8 h-px bg-primary"></span>
+                    PRICING PLANS
+                    <span class="w-8 h-px bg-primary"></span>
+                </div>
+                <h2 class="font-display text-5xl md:text-6xl mb-4">
+                    CHOOSE YOUR <span class="text-primary">PLAN</span>
+                </h2>
+                <p class="text-gray-500 max-w-xl mx-auto">
+                    Flexible membership options designed to fit your lifestyle and fitness goals.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Basic Plan -->
+                <div
+                    class="pricing-card bg-darker border border-white/5 rounded-2xl p-8 relative overflow-hidden group hover:border-white/20 transition-all">
+                    <div class="mb-8">
+                        <h3 class="font-display text-2xl mb-2">STARTER</h3>
+                        <p class="text-gray-500 text-sm">Perfect for beginners</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <span class="text-5xl font-display">$29</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Gym access (6am - 10pm)
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Basic equipment usage
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Locker room access
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Fitness app access
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="bx bx-x"></i>
+                            Group classes
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="bx bx-x"></i>
+                            Personal training
+                        </li>
+                    </ul>
+
+                    <a href="#cta"
+                        class="block text-center border border-white/20 hover:border-primary hover:bg-primary py-4 font-semibold transition-all">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Pro Plan -->
+                <div
+                    class="pricing-card bg-darker border-2 border-primary rounded-2xl p-8 relative overflow-hidden scale-105 z-10">
+                    <div class="absolute top-4 right-4 bg-primary px-3 py-1 text-xs font-bold rounded-full">
+                        POPULAR
+                    </div>
+
+                    <div class="mb-8">
+                        <h3 class="font-display text-2xl mb-2">PRO</h3>
+                        <p class="text-gray-500 text-sm">Most popular choice</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <span class="text-5xl font-display text-primary">$59</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            24/7 gym access
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            All equipment access
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Unlimited group classes
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            2 PT sessions/month
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Nutrition guidance
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="bx bx-x"></i>
+                            Recovery zone access
+                        </li>
+                    </ul>
+
+                    <a href="#cta"
+                        class="block text-center bg-primary hover:bg-primary/90 py-4 font-semibold transition-all">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Elite Plan -->
+                <div
+                    class="pricing-card bg-darker border border-white/5 rounded-2xl p-8 relative overflow-hidden group hover:border-white/20 transition-all">
+                    <div class="mb-8">
+                        <h3 class="font-display text-2xl mb-2">ELITE</h3>
+                        <p class="text-gray-500 text-sm">For serious athletes</p>
+                    </div>
+
+                    <div class="mb-8">
+                        <span class="text-5xl font-display">$99</span>
+                        <span class="text-gray-500">/month</span>
+                    </div>
+
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Everything in Pro
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Unlimited PT sessions
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Recovery zone access
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Custom meal plans
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Priority booking
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-400">
+                            <i class="bx bx-check text-primary"></i>
+                            Guest passes (2/month)
+                        </li>
+                    </ul>
+
+                    <a href="#cta"
+                        class="block text-center border border-white/20 hover:border-primary hover:bg-primary py-4 font-semibold transition-all">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="py-32 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/20 via-primary/10 to-transparent"></div>
+        <div
+            class="absolute top-0 right-0 w-1/2 h-full bg-[url('https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=800')] bg-cover bg-center opacity-20">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-4">
+                    <span class="w-8 h-px bg-primary"></span>
+                    START TODAY
+                </div>
+
+                <h2 class="cta-title font-display text-5xl md:text-7xl mb-6">
+                    READY TO<br><span class="text-primary">TRANSFORM?</span>
+                </h2>
+
+                <p class="cta-text text-gray-400 text-lg mb-10 max-w-lg">
+                    Join thousands of members who have already started their fitness journey.
+                    Your first week is on us—no commitment, no risk.
+                </p>
+
+                <form class="cta-form flex flex-col sm:flex-row gap-4 max-w-lg">
+                    <input type="email" placeholder="Enter your email"
+                        class="flex-1 bg-darker border border-white/10 focus:border-primary px-6 py-4 outline-none transition-colors"
+                        required>
+                    <button type="submit"
+                        class="bg-primary hover:bg-primary/90 px-8 py-4 font-semibold transition-all hover:scale-105 whitespace-nowrap">
+                        Claim Free Trial
+                    </button>
+                </form>
+
+                <p class="text-gray-600 text-sm mt-4">
+                    <i class="bx bx-lock-alt mr-2"></i>
+                    No credit card required. Cancel anytime.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-32 bg-darker">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 text-primary text-sm font-semibold mb-4">
+                    <span class="w-8 h-px bg-primary"></span>
+                    FAQ
+                    <span class="w-8 h-px bg-primary"></span>
+                </div>
+                <h2 class="font-display text-5xl md:text-6xl">
+                    COMMON <span class="text-primary">QUESTIONS</span>
+                </h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item border border-white/5 rounded-lg overflow-hidden">
+                    <button
+                        class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg">What should I bring on my first visit?</span>
+                        <i class="bx bx-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">
+                            Just bring comfortable workout clothes, athletic shoes, a water bottle, and a towel.
+                            We provide lockers, showers, and all the equipment you'll need. A positive attitude helps
+                            too!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="faq-item border border-white/5 rounded-lg overflow-hidden">
+                    <button
+                        class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg">Can I cancel my membership anytime?</span>
+                        <i class="bx bx-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">
+                            Absolutely! We believe in earning your membership every month. You can cancel anytime
+                            with no cancellation fees. Simply give us 30 days notice, and you're all set.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="faq-item border border-white/5 rounded-lg overflow-hidden">
+                    <button
+                        class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg">Do you offer personal training?</span>
+                        <i class="bx bx-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">
+                            Yes! We have over 50 certified personal trainers available. PT sessions are included
+                            in our Pro and Elite plans, or you can add them to any membership for an additional fee.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 4 -->
+                <div class="faq-item border border-white/5 rounded-lg overflow-hidden">
+                    <button
+                        class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg">What are your operating hours?</span>
+                        <i class="bx bx-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">
+                            Our Starter members have access from 6am to 10pm daily. Pro and Elite members enjoy
+                            24/7 access with key card entry, so you can work out whenever it suits your schedule.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ Item 5 -->
+                <div class="faq-item border border-white/5 rounded-lg overflow-hidden">
+                    <button
+                        class="faq-trigger w-full flex items-center justify-between p-6 text-left hover:bg-white/5 transition-colors">
+                        <span class="font-semibold text-lg">Is there a free trial available?</span>
+                        <i class="bx bx-plus text-primary transition-transform"></i>
+                    </button>
+                    <div class="faq-content hidden px-6 pb-6">
+                        <p class="text-gray-400">
+                            Yes! We offer a free 7-day trial for all new members. You'll get full access to the
+                            gym, group classes, and even a complimentary session with one of our trainers.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-10 mb-16">
+                <div class="md:col-span-2">
+                    <a href="#" class="text-3xl font-display tracking-wider mb-4 inline-block">
+                        FIT<span class="text-primary">FORGE</span>
+                    </a>
+                    <p class="text-gray-500 max-w-sm mb-6">
+                        Transform your body and mind with the most innovative fitness experience.
+                        Join the movement today.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#"
+                            class="w-10 h-10 bg-white/5 hover:bg-primary flex items-center justify-center rounded-full transition-colors">
+                            <i class="bx bxl-facebook"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/5 hover:bg-primary flex items-center justify-center rounded-full transition-colors">
+                            <i class="bx bxl-instagram"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/5 hover:bg-primary flex items-center justify-center rounded-full transition-colors">
+                            <i class="bx bxl-twitter"></i>
+                        </a>
+                        <a href="#"
+                            class="w-10 h-10 bg-white/5 hover:bg-primary flex items-center justify-center rounded-full transition-colors">
+                            <i class="bx bxl-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-gray-500 hover:text-white transition-colors">About Us</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-white transition-colors">Services</a>
+                        </li>
+                        <li><a href="#pricing" class="text-gray-500 hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#faq" class="text-gray-500 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display text-lg mb-4">Contact</h4>
+                    <ul class="space-y-3 text-gray-500">
+                        <li class="flex items-center gap-2">
+                            <i class="bx bx-map text-primary"></i>
+                            123 Fitness Street, NY
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="bx bx-envelope text-primary"></i>
+                            hello@fitforge.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="bx bx-mobile-alt text-primary"></i>
+                            (555) 123-4567
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white/5 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">
+                    © 2026 FitForge. All rights reserved.
+                </p>
+                <div class="flex gap-6 text-sm text-gray-600">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+</body>
+
+</html>
